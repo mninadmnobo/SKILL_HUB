@@ -1,0 +1,76 @@
+require("dotenv").config();
+oracledb = require("oracledb");
+oracledb.autoCommit = true;
+//console.log(process.env.DB_CONNECTSTRING.trim());
+
+// creates connection pool for oracledb
+const poolConfig = {
+  user: process.env.DB_USER,
+  password: process.env.DB_PASS,
+  connectString: process.env.DB_CONNECTION,
+  poolMin: 4,
+  poolMax: 10,
+  poolIncrement: 1,
+};
+
+async function startup() 
+{
+  console.log("starting up database");
+  await oracledb.createPool(poolConfig);
+  console.log("pool created");
+
+
+}
+
+
+
+
+
+
+
+// closes connection pool for oracledb
+async function shutdown() {
+  console.log("shutting down database.");
+  try {
+    // If this hangs, you may need DISABLE_OOB=ON in a sqlnet.ora file.
+    await oracledb.getPool().close(10);
+    console.log("Pool closed");
+  } catch (err) {
+    console.log("ERROR shutting down database: " + err.message);
+  }
+}
+
+// code to execute sql
+async function execute(sql, binds) {
+  let connection, results;
+  const options = {
+    outFormat: oracledb.OUT_FORMAT_OBJECT,
+  };
+  try {
+    // Get a connection from the default pool
+    connection = await oracledb.getConnection();
+    results = await connection.execute(sql, binds, options);
+  } catch (err) {
+    console.log("ERROR executing sql: " + err.message);
+  } finally {
+    if (connection) {
+      try {
+        // Put the connection back in the pool
+        await connection.close();
+        //asynchronous function
+      } catch (err) {
+        console.log("ERROR closing connection: " + err);
+      }
+    }
+  }
+  return results;
+}
+
+// options for execution sql
+
+module.exports = {
+  startup,
+  shutdown,
+  execute,
+};
+//all async execute

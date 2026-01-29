@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Student Information</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins">
+  <style>
+    body, h1, h2, h3, h4, h5 {
+      font-family: "Poppins", sans-serif;
+    }
+    body {
+      font-size: 16px;
+      background-color: #f2f2f2;
+    }
+    .w3-half img {
+      margin-bottom: -6px;
+      margin-top: 16px;
+      opacity: 0.8;
+      cursor: pointer;
+    }
+    .w3-half img:hover {
+      opacity: 1;
+    }
+    .info-label {
+      font-weight: bold;
+      color: #555;
+    }
+    .info-data {
+      color: #333;
+    }
+    .info-container {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    }
+    .info-container h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #ff3c00;
+    }
+    .info-container hr {
+      width: 15px;
+      border: 4px solid #ff3c00;
+      margin: 10px 0;
+      opacity: 0.8;
+      border-radius: 5px;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #ddd;
+    }
+    .info-row:last-child {
+      border-bottom: none;
+    }
+    .info-label::after {
+      content: ":";
+    }
+    .info-label {
+      width: 150px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sidebar/menu -->
+<nav class="w3-sidebar w3-red w3-collapse w3-top w3-large w3-padding" style="z-index:3;width:300px;font-weight:bold;" id="mySidebar"><br>
+  <a href="javascript:void(0)" class="w3-button w3-hide-large w3-display-topleft" style="width:100%;font-size:22px">Close Menu</a>
+  <div class="w3-container">
+    <h3 class="w3-padding-64"><b>Company<br>Name</b></h3>
+  </div>
+  <div class="w3-bar-block">
+    <a href="" class="w3-bar-item w3-button w3-hover-white">Home</a> 
+    <a href="./student/update-info" class="w3-bar-item w3-button w3-hover-white">Update-information</a> 
+    <a href="#showcase" class="w3-bar-item w3-button w3-hover-white">Showcase</a> 
+    <a href="#services" class="w3-bar-item w3-button w3-hover-white">Services</a> 
+    <a href="#designers" class="w3-bar-item w3-button w3-hover-white">Designers</a> 
+    <a href="#packages" class="w3-bar-item w3-button w3-hover-white">Packages</a> 
+    <a href="#contact" class="w3-bar-item w3-button w3-hover-white">Contact</a>
+  </div>
+</nav>
+
+<!-- !PAGE CONTENT! -->
+<div class="w3-main" style="margin-left:340px;margin-right:40px">
+
+  <!-- Header -->
+  <div class="w3-container" style="margin-top:40px">
+    <div class="info-container">
+      <h1>Your Information</h1>
+      <hr class="w3-round">
+      <div class="info-row">
+        <div class="info-label">Student ID</div>
+        <div class="info-data"><%= studentInfo.studentID %></div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">First Name</div>
+        <div class="info-data"><%= studentInfo.firstName %></div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">Last Name</div>
+        <div class="info-data"><%= studentInfo.lastName %></div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">Phone No</div>
+        <div class="info-data"><%= studentInfo.phoneNo %></div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">Phone No 2</div>
+        <div class="info-data"><%= studentInfo.phoneNo2 %></div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">Email</div>
+        <div class="info-data"><%= studentInfo.email %></div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">Bank Account</div>
+        <div class="info-data"><%= studentInfo.bankNo %></div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">Address</div>
+        <div class="info-data"><%= studentInfo.address %></div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">Date of Birth</div>
+        <div class="info-data"><%= studentInfo.dateOfBirth %></div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">Hall</div>
+        <div class="info-data"><%= studentInfo.hall %></div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">NID</div>
+        <div class="info-data"><%= studentInfo.nid %></div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">Dept ID</div>
+        <div class="info-data"><%= studentInfo.deptID %></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
